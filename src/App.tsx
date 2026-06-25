@@ -3,214 +3,278 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { CalendarItem } from './types';
-import { getInitialItems } from './data/initialData';
-import { formatDateString } from './utils/dateUtils';
+import React, { useState } from 'react';
+import { ProfileProvider, useProfile, UserProfile } from './context/ProfileContext';
+import FloatingDock, { TabType } from './components/FloatingDock';
+import LandingView from './components/LandingView';
 import CalendarView from './components/CalendarView';
 import ItemForm from './components/ItemForm';
 import ItemList from './components/ItemList';
 import StatsDashboard from './components/StatsDashboard';
-import { Sparkles, Calendar, BookOpen, AlertCircle, RefreshCw } from 'lucide-react';
-import { motion } from 'motion/react';
+import DashboardView from './components/DashboardView';
+import ProfilesView from './components/ProfilesView';
+import SettingsView from './components/SettingsView';
+import ArchiveView from './components/ArchiveView';
+import ActivityLogsView from './components/ActivityLogsView';
+import HelpView from './components/HelpView';
+import TrendsView from './components/TrendsView';
+import FocusView from './components/FocusView';
+import { formatDateString } from './utils/dateUtils';
+import { Sparkles, UserPlus, Check } from 'lucide-react';
+import { t } from './utils/i18n';
 
-const LOCAL_STORAGE_KEY = 'calendar_organizer_items';
+const AVATARS = ['✍️', '📅', '🚀', '🌱', '🧘', '🎨', '☕', '💼', '💡', '🌟'];
+const ACCENTS_LIST: UserProfile['accentColor'][] = [
+  'slate', 'indigo', 'emerald', 'rose', 'amber', 'violet', 'ocean', 'terracotta'
+];
 
-export default function App() {
+function AppContent() {
+  const {
+    activeProfile,
+    items,
+    addItem,
+    updateItem,
+    deleteItem,
+    toggleComplete,
+    createProfile
+  } = useProfile();
+
+  // Navigation dock switches active tab. Home landing view is the default.
+  const [activeTab, setActiveTab] = useState<TabType>('landing');
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [selectedDateStr, setSelectedDateStr] = useState<string>(formatDateString(new Date()));
-  const [items, setItems] = useState<CalendarItem[]>([]);
-  const [editingItem, setEditingItem] = useState<CalendarItem | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [editingItem, setEditingItem] = useState<any>(null);
 
-  // Load items from LocalStorage on mount
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (stored) {
-        setItems(JSON.parse(stored));
-      } else {
-        const defaults = getInitialItems();
-        setItems(defaults);
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(defaults));
-      }
-    } catch (e) {
-      console.error('Failed to load items from localStorage', e);
-      // Fallback to empty array
-      setItems([]);
-    }
-    setIsLoaded(true);
-  }, []);
+  // Onboarding On-First-Load Form state (Enforces 100% data-driven experience)
+  const [profileName, setProfileName] = useState('');
+  const [profileAvatar, setProfileAvatar] = useState('✍️');
+  const [profileAccent, setProfileAccent] = useState<UserProfile['accentColor']>('indigo');
+  const [onboardingError, setOnboardingError] = useState('');
 
-  // Sync to LocalStorage on changes
-  useEffect(() => {
-    if (isLoaded) {
-      try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
-      } catch (e) {
-        console.error('Failed to save items to localStorage', e);
-      }
-    }
-  }, [items, isLoaded]);
-
-  // Handlers
-  const handleAddItem = (newItemData: Omit<CalendarItem, 'id' | 'createdAt'>) => {
-    const newItem: CalendarItem = {
-      ...newItemData,
-      id: `item-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      createdAt: Date.now()
-    };
-    setItems((prev) => [newItem, ...prev]);
-  };
-
-  const handleUpdateItem = (updatedItem: CalendarItem) => {
-    setItems((prev) => prev.map((item) => (item.id === updatedItem.id ? updatedItem : item)));
+  const handleSelectDate = (dateStr: string) => {
+    setSelectedDateStr(dateStr);
     setEditingItem(null);
   };
 
-  const handleDeleteItem = (id: string) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
-    if (editingItem && editingItem.id === id) {
-      setEditingItem(null);
+  const handleOnboardingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim()) {
+      setOnboardingError('Please provide a profile name');
+      return;
     }
+    createProfile({
+      name: profileName.trim(),
+      avatar: profileAvatar,
+      accentColor: profileAccent,
+      settings: {
+        language: 'en', // Default initialization locale
+        weekStart: 'sun',
+        timeFormat: '12h'
+      }
+    });
   };
 
-  const handleToggleComplete = (id: string) => {
-    setItems((prev) =>
-      prev.map((item) => {
-        if (item.id === id) {
-          return {
-            ...item,
-            completed: !item.completed
-          };
-        }
-        return item;
-      })
+  // If no profile exists, render the premium onboarding registration screen (tightened padding on mobile)
+  if (!activeProfile) {
+    return (
+      <div className="min-h-screen bg-paper text-ink flex flex-col justify-center items-center px-3 py-6 sm:px-4 sm:py-12 font-serif selection:bg-accent selection:text-paper" id="onboarding-root">
+        <div className="w-full max-w-md bg-paper border border-ink/10 rounded-3xl p-5 sm:p-8 shadow-xl space-y-5 relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4 text-3xl opacity-5 select-none font-sans">
+            ✍️
+          </div>
+
+          <div className="text-center space-y-1.5 select-none">
+            <div className="inline-flex items-center gap-1 bg-accent/10 border border-accent/25 text-accent text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+              <span>Chronicle System</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black italic text-ink tracking-tight uppercase leading-none">
+              Initialize Vault
+            </h2>
+            <p className="text-[11px] sm:text-xs text-ink/50 font-sans leading-relaxed">
+              Create your initial local profile. Your calendar records will remain isolated, client-side, and data-driven.
+            </p>
+          </div>
+
+          <form onSubmit={handleOnboardingSubmit} className="space-y-4 font-sans text-left">
+            <div>
+              <label htmlFor="onboarding-name" className="text-[9px] font-bold uppercase tracking-widest text-ink/50 block mb-1.5">
+                Profile Name
+              </label>
+              <input
+                id="onboarding-name"
+                type="text"
+                value={profileName}
+                onChange={(e) => {
+                  setProfileName(e.target.value);
+                  if (onboardingError) setOnboardingError('');
+                }}
+                placeholder="e.g. John Doe, Work Vault..."
+                className="w-full px-4 py-2.5 bg-paper border border-ink/10 rounded-xl text-xs text-ink focus:outline-hidden focus:ring-1 focus:ring-accent focus:border-accent transition-all"
+              />
+              {onboardingError && <p className="text-red-500 text-[9px] font-bold mt-1 uppercase tracking-widest">{onboardingError}</p>}
+            </div>
+
+            <div>
+              <label className="text-[9px] font-bold uppercase tracking-widest text-ink/50 block mb-2">
+                Choose Avatar Emoji
+              </label>
+              <div className="grid grid-cols-5 gap-1.5 bg-editorial-beige/30 p-1.5 border border-ink/10 rounded-xl justify-items-center">
+                {AVATARS.map((emoji) => {
+                  const active = profileAvatar === emoji;
+                  return (
+                    <button
+                      key={emoji}
+                      type="button"
+                      onClick={() => setProfileAvatar(emoji)}
+                      className={`text-xl p-1 rounded-lg transition-all hover:scale-105 hover:bg-paper select-none outline-hidden ${active ? 'bg-paper border border-ink/15 scale-110 shadow-xs' : ''
+                        }`}
+                    >
+                      {emoji}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[9px] font-bold uppercase tracking-widest text-ink/50 block mb-2">
+                Choose Theme Accent
+              </label>
+              <div className="grid grid-cols-4 gap-1.5 bg-editorial-beige/30 p-1.5 border border-ink/10 rounded-xl justify-items-center select-none font-sans">
+                {ACCENTS_LIST.map((colorName) => {
+                  const active = profileAccent === colorName;
+                  const accentHex = colorName === 'slate' ? '#1e293b' :
+                    colorName === 'indigo' ? '#4f46e5' :
+                      colorName === 'emerald' ? '#059669' :
+                        colorName === 'rose' ? '#e11d48' :
+                          colorName === 'amber' ? '#d97706' :
+                            colorName === 'violet' ? '#7c3aed' :
+                              colorName === 'ocean' ? '#0284c7' : '#c2410c';
+
+                  return (
+                    <button
+                      key={colorName}
+                      type="button"
+                      onClick={() => setProfileAccent(colorName)}
+                      className={`w-7 h-7 rounded-full border border-ink/10 relative flex items-center justify-center transition-all outline-hidden ${active ? 'ring-2 ring-offset-2 ring-ink scale-110 shadow-sm' : 'hover:scale-105 opacity-85'
+                        }`}
+                      style={{ backgroundColor: accentHex }}
+                    >
+                      {active && <Check className="w-3.5 h-3.5 text-white stroke-[3px]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-2.5 bg-accent hover:bg-accent-hover text-paper rounded-full font-bold text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-xs outline-hidden"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Initialize Profile</span>
+            </button>
+          </form>
+
+          {/* Development Team Credits */}
+          <div className="pt-2 text-center select-none border-t border-ink/5 pt-4">
+            <p className="text-[9px] font-sans uppercase font-bold tracking-widest text-ink/35">
+              Developed by  Arjun | Godfrey 
+            </p>
+          </div>
+        </div>
+      </div>
     );
-  };
-
-  const handleClearAll = () => {
-    if (window.confirm('Are you sure you want to clear ALL notes, tasks, and reminders from your calendar? This cannot be undone.')) {
-      setItems([]);
-      setEditingItem(null);
-    }
-  };
-
-  const handleResetDefaults = () => {
-    if (window.confirm('Reset calendar to beautiful initial sample items? Your current items will be replaced.')) {
-      const defaults = getInitialItems();
-      setItems(defaults);
-      setEditingItem(null);
-    }
-  };
+  }
 
   return (
-    <div className="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper pb-12 font-serif" id="app-root">
-      {/* Top Premium Editorial Header */}
-      <header className="border-b border-ink/10 bg-paper/90 sticky top-0 z-40 backdrop-blur-md" id="main-header">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-ink text-paper rounded-full shadow-sm flex items-center justify-center">
-              <Calendar className="w-5 h-5 stroke-[2]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-black font-serif tracking-tighter uppercase text-ink leading-none">
-                  Chronicle Archive
-                </h1>
-                <span className="text-[9px] uppercase font-bold tracking-widest bg-ink/5 text-ink/80 border border-ink/10 rounded-full px-2 py-0.5 flex items-center gap-1 font-sans">
-                  <Sparkles className="w-2.5 h-2.5 text-ink/80" />
-                  Local Vault
-                </span>
-              </div>
-              <p className="text-[10px] uppercase font-sans tracking-widest font-bold opacity-50 mt-1">Calendar, tasks, & notes database</p>
-            </div>
+    <div className="min-h-screen bg-paper text-ink pb-28 font-serif selection:bg-accent selection:text-paper" id="app-root">
+      {/* Main Tabbed Content Workspace Frame without structural headers/footers (Tighter horizontal spacing on mobile) */}
+      <main className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-4 sm:pt-8 min-h-[500px]">
+        {activeTab === 'landing' && (
+          <LandingView onEnter={() => setActiveTab('calendar')} />
+        )}
+
+        {activeTab === 'calendar' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 animate-fade-in">
+            {/* Left Section: Stats Overview & Calendar Grids */}
+            <section className="lg:col-span-7 space-y-4 sm:space-y-8" id="left-section">
+              <StatsDashboard items={items} />
+              <CalendarView
+                currentDate={currentDate}
+                selectedDateStr={selectedDateStr}
+                items={items}
+                onSelectDate={handleSelectDate}
+                onMonthChange={setCurrentDate}
+              />
+            </section>
+
+            {/* Right Section: Form Entry Creator & List Stream */}
+            <section className="lg:col-span-5 space-y-4 sm:space-y-8" id="right-section">
+              <ItemForm
+                selectedDateStr={selectedDateStr}
+                onAddItem={addItem}
+                onUpdateItem={updateItem}
+                onDeleteItem={deleteItem}
+                editingItem={editingItem}
+                onCancelEdit={() => setEditingItem(null)}
+              />
+              <ItemList
+                selectedDateStr={selectedDateStr}
+                items={items}
+                onToggleComplete={toggleComplete}
+                onDeleteItem={deleteItem}
+                onEditItem={setEditingItem}
+                onSelectDate={handleSelectDate}
+              />
+            </section>
           </div>
+        )}
 
-          {/* Quick System Utilities */}
-          <div className="flex items-center gap-2 font-sans">
-            <button
-              onClick={handleResetDefaults}
-              className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-ink border border-ink/20 hover:bg-ink hover:text-paper rounded-full transition-all flex items-center gap-1.5"
-              title="Reset initial example logs"
-              id="btn-reset-defaults"
-            >
-              <RefreshCw className="w-3 h-3" />
-              <span>Load Samples</span>
-            </button>
-            <button
-              onClick={handleClearAll}
-              className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-ink border border-ink/10 hover:border-ink/30 bg-ink/5 hover:bg-ink hover:text-paper rounded-full transition-all flex items-center gap-1.5"
-              title="Wipe calendar data completely"
-              id="btn-wipe-data"
-            >
-              <AlertCircle className="w-3 h-3" />
-              <span>Wipe Data</span>
-            </button>
-          </div>
-        </div>
-      </header>
+        {activeTab === 'dashboard' && (
+          <DashboardView onSelectDate={handleSelectDate} setActiveTab={setActiveTab} />
+        )}
 
-      {/* Main Workspace Frame */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        {/* Dynamic Dual-Column Responsive Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* LEFT CONTAINER SECTION - Productivity & Calendar Grid (Spans 7 of 12 columns) */}
-          <section className="lg:col-span-7 space-y-8" id="left-section">
-            {/* Stats Overview */}
-            <StatsDashboard items={items} />
+        {activeTab === 'trends' && (
+          <TrendsView />
+        )}
 
-            {/* Interactive Calendar Grid */}
-            <CalendarView
-              currentDate={currentDate}
-              selectedDateStr={selectedDateStr}
-              items={items}
-              onSelectDate={(dateStr) => {
-                setSelectedDateStr(dateStr);
-                setEditingItem(null); // Cancel current edit state on date select to avoid confusion
-              }}
-              onMonthChange={(newDate) => {
-                setCurrentDate(newDate);
-              }}
-            />
-          </section>
+        {activeTab === 'focus' && (
+          <FocusView />
+        )}
 
-          {/* RIGHT CONTAINER SECTION - Item Creator Form & Agenda Details Stream (Spans 5 of 12 columns) */}
-          <section className="lg:col-span-5 space-y-8" id="right-section">
-            {/* Unified Creator & Editor Pane */}
-            <ItemForm
-              selectedDateStr={selectedDateStr}
-              onAddItem={handleAddItem}
-              onUpdateItem={handleUpdateItem}
-              onDeleteItem={handleDeleteItem}
-              editingItem={editingItem}
-              onCancelEdit={() => setEditingItem(null)}
-            />
+        {activeTab === 'archive' && (
+          <ArchiveView />
+        )}
 
-            {/* Agenda Details & Search Stream */}
-            <ItemList
-              selectedDateStr={selectedDateStr}
-              items={items}
-              onToggleComplete={handleToggleComplete}
-              onDeleteItem={handleDeleteItem}
-              onEditItem={(item) => setEditingItem(item)}
-              onSelectDate={(dateStr) => {
-                setSelectedDateStr(dateStr);
-              }}
-            />
-          </section>
-        </div>
+        {activeTab === 'logs' && (
+          <ActivityLogsView />
+        )}
+
+        {activeTab === 'profiles' && (
+          <ProfilesView />
+        )}
+
+        {activeTab === 'settings' && (
+          <SettingsView />
+        )}
+
+        {activeTab === 'help' && (
+          <HelpView />
+        )}
       </main>
 
-      {/* Crafted Minimal Page Footer */}
-      <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-ink/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-center font-sans text-[10px] uppercase tracking-widest font-bold opacity-50" id="main-footer">
-        <div className="flex items-center gap-1.5">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Chronicle Workspace</span>
-        </div>
-        <div>Offline Client-Author Storage</div>
-        <div>All Rights Reserved 2026</div>
-      </footer>
+      {/* Floating Navigation Dock (macOS Style, overlays bottom center) */}
+      <FloatingDock activeTab={activeTab} setActiveTab={setActiveTab} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ProfileProvider>
+      <AppContent />
+    </ProfileProvider>
   );
 }

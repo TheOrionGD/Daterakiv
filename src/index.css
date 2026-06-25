@@ -10,6 +10,11 @@
   --color-ink: #1A1A1A;
   --color-editorial-beige: #E9E4DB;
   --color-editorial-muted: #D9D4C7;
+
+  --color-accent: var(--color-accent-val);
+  --color-accent-hover: var(--color-accent-hover-val);
+  --color-accent-muted: var(--color-accent-muted-val);
+  --color-accent-light: var(--color-accent-light-val);
 }
 
 body {

@@ -31,7 +31,7 @@ export interface CalendarGridDay {
   isToday: boolean;
 }
 
-export function generateCalendarGrid(year: number, month: number): CalendarGridDay[] {
+export function generateCalendarGrid(year: number, month: number, weekStart: 'sun' | 'mon' = 'sun'): CalendarGridDay[] {
   const grid: CalendarGridDay[] = [];
   const todayStr = formatDateString(new Date());
 
@@ -40,8 +40,12 @@ export function generateCalendarGrid(year: number, month: number): CalendarGridD
   // Weekday of the first day (0 = Sunday, 1 = Monday, etc.)
   let startDayOfWeek = firstDayOfMonth.getDay();
 
-  // We want to pad previous month days if first day is not Sunday (0)
-  const prevMonthDaysToShow = startDayOfWeek;
+  // We want to pad previous month days based on start day of the week setting
+  let prevMonthDaysToShow = startDayOfWeek;
+  if (weekStart === 'mon') {
+    prevMonthDaysToShow = startDayOfWeek === 0 ? 6 : startDayOfWeek - 1;
+  }
+  
   const prevMonthDate = new Date(year, month, 0); // Last day of previous month
   const prevMonthYear = prevMonthDate.getFullYear();
   const prevMonth = prevMonthDate.getMonth();
