@@ -86,7 +86,7 @@ function AppContent() {
           <div className="text-center space-y-1.5 select-none">
             <div className="inline-flex items-center gap-1 bg-accent/10 border border-accent/25 text-accent text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-              <span>Chronicle System</span>
+              <span>Daterakiv System</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black italic text-ink tracking-tight uppercase leading-none">
               Initialize Vault

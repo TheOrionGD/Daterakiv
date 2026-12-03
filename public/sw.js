@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chronicle-cache-v1';
+const CACHE_NAME = 'daterakiv-cache-v1';
 const ASSETS = [
   '/',
   '/index.html',

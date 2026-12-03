@@ -102,7 +102,7 @@ export default function CalendarView({
     addItem({
       type: logType,
       title: logTitle.trim(),
-      description: `Session duration: ${formatStopwatch(stopwatchTime)}. Logged from Chronicle Chronometer.`,
+      description: `Session duration: ${formatStopwatch(stopwatchTime)}. Logged from Daterakiv Chronometer.`,
       date: selectedDateStr,
       completed: logType === 'task' ? false : undefined,
       color: logType === 'task' ? 'indigo' : 'emerald'

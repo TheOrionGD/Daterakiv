@@ -1,4 +1,4 @@
-# 🏛️ Chronicle Archive Vault
+# 🏛️ Daterakiv Archive Vault
 
 ```
  ██████╗██╗  ██╗██████╗  ██████╗ ███╗   ██╗██╗ ██████╗██╗     ███████╗  ██╗   ██╗ █████╗ ██╗   ██╗██╗  ████████╗
@@ -29,21 +29,21 @@
 ### Why We Built It
 In the modern landscape of software development, user data is increasingly treated as a telemetry commodity. Everyday productivity utilities—planners, note-taking apps, and calendars—silently sync local inputs to remote cloud databases. This architecture introduces latency, exposes personal data to network breaches, and compromises user privacy. 
 
-We built **Chronicle Archive Vault** as an alternative to this telemetry-heavy model. Our primary goal was to engineering a zero-telemetry, offline-first digital scheduler where the user retains 100% control of their database. By utilizing browser isolation scopes, Chronicle runs completely sandbox-contained, eliminating server latency and data transmission risks.
+We built **Daterakiv Archive Vault** as an alternative to this telemetry-heavy model. Our primary goal was to engineering a zero-telemetry, offline-first digital scheduler where the user retains 100% control of their database. By utilizing browser isolation scopes, Daterakiv runs completely sandbox-contained, eliminating server latency and data transmission risks.
 
 ### Who We Are
-Chronicle is designed and engineered by **Arjun** and **Godfrey**. We are developer advocates who believe that high-performance web applications should prioritize both local-first architecture and rich, premium aesthetics. Together, we crafted Chronicle to combine high responsiveness with structural simplicity.
+Daterakiv is designed and engineered by **Arjun** and **Godfrey**. We are developer advocates who believe that high-performance web applications should prioritize both local-first architecture and rich, premium aesthetics. Together, we crafted Daterakiv to combine high responsiveness with structural simplicity.
 
 ### Challenges Faced
 1. **Dynamic Sandbox Synchronization**: Designing an offline multi-profile system required storing data across different namespaces. Managing local reactive states that seamlessly update `localStorage` paths upon calendar edits without creating infinite render loops was a key challenge.
 2. **PWA Mobile Compatibility**: Designing the app for mobile browser installation required conforming to strict Progressive Web App criteria. We resolved this by building a custom Service Worker from scratch, compiling standard web app manifests, and ensuring responsive touch targets.
-3. **Multi-Locale Translation Grids**: Chronicle supports six different languages. Building the localized JSON matrix in TypeScript and ensuring layout items adjusted dynamically without breaking grid cells was a significant design challenge.
+3. **Multi-Locale Translation Grids**: Daterakiv supports six different languages. Building the localized JSON matrix in TypeScript and ensuring layout items adjusted dynamically without breaking grid cells was a significant design challenge.
 
 ### How We Built It
-We structured Chronicle with a React 19 and TypeScript core, utilizing Vite for fast, hot-reloading compilation. We avoided heavy backend abstractions, choosing instead to handle data mutations purely in-memory via React context wrappers. For styling, we utilized Tailwind CSS v4 to map theme colors dynamically to CSS custom properties. Micro-animations are managed by Motion, and vector icons are rendered via Lucide React.
+We structured Daterakiv with a React 19 and TypeScript core, utilizing Vite for fast, hot-reloading compilation. We avoided heavy backend abstractions, choosing instead to handle data mutations purely in-memory via React context wrappers. For styling, we utilized Tailwind CSS v4 to map theme colors dynamically to CSS custom properties. Micro-animations are managed by Motion, and vector icons are rendered via Lucide React.
 
 ### Security & UX
-Chronicle isolates data by storing it strictly within the client's browser sandbox. The application has no external fetch APIs, no telemetry hooks, and zero network calls. Security is maintained by data isolation. From a UX standpoint, we prioritized glassmorphism, horizontal touch grids, and interactive modal dialogs to provide a premium feel on mobile and desktop viewports.
+Daterakiv isolates data by storing it strictly within the client's browser sandbox. The application has no external fetch APIs, no telemetry hooks, and zero network calls. Security is maintained by data isolation. From a UX standpoint, we prioritized glassmorphism, horizontal touch grids, and interactive modal dialogs to provide a premium feel on mobile and desktop viewports.
 
 ### Key Learnings
 - **SVG Portability**: We learned that using inline vector SVG assets for favicons is highly reliable. It eliminates external HTTP file requests and scales dynamically.
@@ -58,7 +58,7 @@ Chronicle isolates data by storing it strictly within the client's browser sandb
 ---
 
 ## 💌 Developer Message
-> "Curiosity is the engine of progress. We built Chronicle because we wanted a calendar that belongs to us—fully offline, fully local, and beautifully responsive. We hope this tool provides a private, telemetry-free workspace to organize your days and thoughts. Thank you for using Chronicle!"
+> "Curiosity is the engine of progress. We built Daterakiv because we wanted a calendar that belongs to us—fully offline, fully local, and beautifully responsive. We hope this tool provides a private, telemetry-free workspace to organize your days and thoughts. Thank you for using Daterakiv!"
 >
 > — *Arjun | Godfrey*
 
@@ -87,7 +87,7 @@ Chronicle isolates data by storing it strictly within the client's browser sandb
 
 | Specification | Details |
 | :--- | :--- |
-| **Project Name** | Chronicle Archive Vault |
+| **Project Name** | Daterakiv Archive Vault |
 | **Project Type** | Client-Offline Progressive Web Application (PWA) |
 | **Industry Domain** | Personal Productivity & Personal Information Management (PIM) |
 | **Target Audience** | Privacy-focused professionals, developers, and offline-first advocates |
@@ -128,7 +128,7 @@ graph TD
 ```
 
 ### App State Lifecycle & Multi-Profile Sandboxing
-When a user launches Chronicle, the system initializes by executing the profile checks outlined in the sequence diagram below. If no profile registry key is discovered, the onboarding UI mounts, forcing the creation of a new database workspace.
+When a user launches Daterakiv, the system initializes by executing the profile checks outlined in the sequence diagram below. If no profile registry key is discovered, the onboarding UI mounts, forcing the creation of a new database workspace.
 
 ```mermaid
 sequenceDiagram
@@ -189,7 +189,7 @@ sequenceDiagram
 
 ## 📂 Directory Structure
 
-Below is the directory layout of Chronicle Vault, illustrating the modular code organization.
+Below is the directory layout of Daterakiv Vault, illustrating the modular code organization.
 
 ```
 Calender/
@@ -236,7 +236,7 @@ Calender/
 
 ## 📋 Feature Matrix
 
-Chronicle is organized into **10 distinct pages**, managed by the Floating Dock navigation system:
+Daterakiv is organized into **10 distinct pages**, managed by the Floating Dock navigation system:
 
 | View | Primary Purpose | Key Interactive Elements |
 | :--- | :--- | :--- |
@@ -258,7 +258,7 @@ Chronicle is organized into **10 distinct pages**, managed by the Floating Dock 
 ### Sandbox Isolation Strategy
 The workspace partitions database records by prefixing `localStorage` keys with the active profile's UUID (`profileId`). This design isolates data and prevents cross-profile database contamination.
 
-The keys managed by Chronicle include:
+The keys managed by Daterakiv include:
 - `calendar_profiles_registry`: A global index containing profile details (UUID, name, avatar, and settings configuration).
 - `calendar_active_profile_id`: Stored identifier of the currently active profile UUID.
 - `calendar_items_profile_${profileId}`: Array of active tasks, notes, and reminders for the specified profile.
@@ -298,15 +298,15 @@ export interface ActivityLog {
 
 ## 🌐 PWA & Offline Registration
 
-To provide a native, standalone experience, Chronicle is built as a Progressive Web App (PWA) that complies with standard lighthouse specifications.
+To provide a native, standalone experience, Daterakiv is built as a Progressive Web App (PWA) that complies with standard lighthouse specifications.
 
 ### 1. The Web App Manifest (`public/manifest.json`)
 The manifest configures the app's standalone appearance and provides high-definition launcher icons:
 
 ```json
 {
-  "short_name": "Chronicle",
-  "name": "Chronicle Archive Vault",
+  "short_name": "Daterakiv",
+  "name": "Daterakiv Archive Vault",
   "description": "A premium client-offline calendar, tasks, & notes database.",
   "icons": [
     {
@@ -340,7 +340,7 @@ The manifest configures the app's standalone appearance and provides high-defini
 The custom service worker caches core assets at registration and intercepts fetch requests to ensure offline availability:
 
 ```javascript
-const CACHE_NAME = 'chronicle-cache-v1';
+const CACHE_NAME = 'daterakiv-cache-v1';
 const ASSETS = [
   '/',
   '/index.html',
@@ -538,7 +538,7 @@ The dev script exposes the local server across all network interfaces so it can 
 ```
 
 ### Dynamic Accent Styling (`src/context/ProfileContext.tsx`)
-Chronicle sets styling accents dynamically by mapping active profiles to custom CSS properties:
+Daterakiv sets styling accents dynamically by mapping active profiles to custom CSS properties:
 
 ```typescript
 useEffect(() => {
@@ -585,11 +585,11 @@ Below are steps to resolve common local development issues.
 
 ## 🔒 Security & Sandbox Isolation
 
-Chronicle is built to prioritize user privacy and data security.
+Daterakiv is built to prioritize user privacy and data security.
 
 1. **No External Network Requests**: The application features no fetch calls, analytics tracking, or telemetry scripts.
 2. **LocalStorage Sandboxing**: All inputs are sandboxed to the active profile inside the client's browser local storage.
-3. **PWA Standalone Shell**: Running Chronicle in standalone mode encapsulates the browser context, protecting it from cross-site scripting (XSS) risks.
+3. **PWA Standalone Shell**: Running Daterakiv in standalone mode encapsulates the browser context, protecting it from cross-site scripting (XSS) risks.
 4. **Offline Resilience**: The service worker caching is structured strictly for static assets. Your calendar database is never cached in public caching stores, remaining protected inside standard local storage blocks.
 
 ---

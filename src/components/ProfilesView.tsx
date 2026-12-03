@@ -75,7 +75,7 @@ export default function ProfilesView() {
       const dataStr = JSON.stringify(exportObject, null, 2);
       const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
 
-      const exportFileDefaultName = `${activeProfile.name.toLowerCase().replace(/\s+/g, '_')}_chronicle_backup.json`;
+      const exportFileDefaultName = `${activeProfile.name.toLowerCase().replace(/\s+/g, '_')}_daterakiv_backup.json`;
 
       const linkElement = document.createElement('a');
       linkElement.setAttribute('href', dataUri);

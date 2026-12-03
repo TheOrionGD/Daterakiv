@@ -1,6 +1,6 @@
 export const TRANSLATIONS = {
   en: {
-    appTitle: "Chronicle Archive",
+    appTitle: "Daterakiv Archive",
     subtitle: "Calendar, tasks, & notes database",
     localVault: "Local Vault",
     calendar: "Calendar",
@@ -11,11 +11,11 @@ export const TRANSLATIONS = {
     wipeData: "Wipe Data",
     allRightsReserved: "All Rights Reserved 2026",
     offlineClientStorage: "Offline Client-Author Storage",
-    workspace: "Chronicle Workspace",
+    workspace: "Daterakiv Workspace",
     
     // Landing Page
     landing: "Home",
-    welcomeTitle: "Welcome to Chronicle",
+    welcomeTitle: "Welcome to Daterakiv",
     welcomeSubtitle: "A premium client-offline vault for documenting notes, tasks, & active reminders.",
     enterWorkspace: "Enter Workspace",
     featuresTitle: "System Features",
@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
     
     // Dev Story & Tech Stack
     devStoryTitle: "Developer Story",
-    devStoryDesc: "Chronicle was designed and built by Godfrey & Arjun. The core motivation was to create a local-first, highly responsive digital vault where the user retains absolute privacy. There is no cloud telemetry, tracking, or network transmission. All logs reside solely inside your browser's sandbox repository.",
+    devStoryDesc: "Daterakiv was designed and built by Godfrey & Arjun. The core motivation was to create a local-first, highly responsive digital vault where the user retains absolute privacy. There is no cloud telemetry, tracking, or network transmission. All logs reside solely inside your browser's sandbox repository.",
     techStackTitle: "System Tech Stack",
     techStackDesc: "Built using modern technologies: React 19 (declarative rendering), Vite (ultra-fast bundler), TypeScript (compile-safe logic), Tailwind CSS v4 (theme variable utilities), Motion (spring fluid micro-animations), and Lucide React (vector stroke icons).",
 
@@ -153,7 +153,7 @@ export const TRANSLATIONS = {
     noArchivedItems: "Archive Vault is empty.",
     activityHeader: "Profile Activity Logs",
     noLogs: "No actions recorded yet.",
-    helpTitle: "Chronicle Documentation & FAQ",
+    helpTitle: "Daterakiv Documentation & FAQ",
     faq1Q: "Where is my data stored?",
     faq1A: "Your data is stored strictly in your browser's localStorage. No profiles, notes, tasks, or settings are ever uploaded to any servers. Wiping browser storage will delete all files.",
     faq2Q: "How does the stopwatch work?",

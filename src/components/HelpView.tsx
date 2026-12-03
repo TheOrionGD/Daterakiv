@@ -26,7 +26,7 @@ export default function HelpView() {
           {t('helpTitle', lang)}
         </h2>
         <p className="text-[11px] text-ink/50 font-sans">
-          Learn how Chronicle Vault protects your schedules and handles offline databases.
+          Learn how Daterakiv Vault protects your schedules and handles offline databases.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export default function HelpView() {
             Database Architecture
           </h3>
           <p className="text-xs text-ink/65 leading-relaxed">
-            Chronicle operates completely within the client's browser frame. By binding item matrices to dedicated profile namespaces in localStorage, it ensures isolated environments that stay sandboxed. No data packets ever transit to network targets, yielding instant load speeds and complete privacy.
+            Daterakiv operates completely within the client's browser frame. By binding item matrices to dedicated profile namespaces in localStorage, it ensures isolated environments that stay sandboxed. No data packets ever transit to network targets, yielding instant load speeds and complete privacy.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export default function HelpView() {
           Made for productivity by Arjun | Godfrey
         </h4>
         <p className="text-[9px] font-sans uppercase font-bold tracking-widest text-ink/35">
-          Copyright © 2026 &bull; Chronicle Vault Project
+          Copyright © 2026 &bull; Daterakiv Vault Project
         </p>
       </section>
     </div>

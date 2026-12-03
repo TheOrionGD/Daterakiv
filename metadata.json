@@ -1,6 +1,8 @@
 {
-  "name": "Calendar Organizer",
+  "name": "Daterakiv",
   "description": "An elegant, interactive calendar dashboard to collect and organize notes, tasks, and reminders.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

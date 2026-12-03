@@ -281,7 +281,7 @@ export default function SettingsView() {
               App Access (PWA)
             </h4>
             <p className="text-[10px] text-ink/50 leading-relaxed">
-              Run Chronicle as a standalone application. PWA enables system-level installation and full offline database availability.
+              Run Daterakiv as a standalone application. PWA enables system-level installation and full offline database availability.
             </p>
           </div>
 
